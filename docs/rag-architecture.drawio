@@ -1,0 +1,106 @@
+<mxfile host="app.diagrams.net" modified="2026-12-08T11:25:00.000Z" agent="Copilot" version="24.7.17" type="device">
+  <diagram id="rag-architecture" name="RAG Architecture">
+    <mxGraphModel dx="1680" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1680" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="LOCAL RAG APPLICATION | TECHNICAL ARCHITECTURE" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=24;fontStyle=1;fontColor=#102A43;" vertex="1" parent="1">
+          <mxGeometry x="40" y="24" width="1000" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="subtitle" value="Implemented data flow | CLI + Docling + Ollama + FAISS vector index" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=14;fontColor=#52667A;" vertex="1" parent="1">
+          <mxGeometry x="42" y="66" width="900" height="26" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="local-boundary" value="LOCAL MACHINE | Python application and persisted index" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F4F8FC;strokeColor=#9CB3C9;strokeWidth=2;dashed=1;dashPattern=8 4;verticalAlign=top;spacingTop=14;fontSize=16;fontStyle=1;fontColor=#334E68;" vertex="1" parent="1">
+          <mxGeometry x="35" y="115" width="1115" height="805" as="geometry"/>
+        </mxCell>
+        <mxCell id="ollama-boundary" value="LOCAL MODEL RUNTIME | Ollama&lt;br&gt;http://localhost:11434" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3F0FF;strokeColor=#9B8AC4;strokeWidth=2;verticalAlign=top;spacingTop=14;fontSize=16;fontStyle=1;fontColor=#44346A;" vertex="1" parent="1">
+          <mxGeometry x="1190" y="155" width="430" height="600" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e-user-cli" value="questions / commands" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#52667A;strokeWidth=2;endArrow=block;endFill=1;fontSize=12;fontColor=#334E68;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="user" target="cli">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-cli-docs" value="rag ingest" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#218C74;strokeWidth=2;endArrow=block;endFill=1;fontSize=12;fontColor=#176B57;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="cli" target="docs">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-docs-parser" value="Markdown / PDF / DOCX" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#218C74;strokeWidth=2;endArrow=block;endFill=1;fontSize=12;fontColor=#176B57;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="docs" target="docling">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-parser-embed" value="contextualized chunks + source metadata" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#218C74;strokeWidth=2;endArrow=block;endFill=1;fontSize=12;fontColor=#176B57;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="docling" target="embed-client">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-embed-api" value="POST /api/embed&lt;br&gt;chunk text" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7758B5;strokeWidth=2;endArrow=block;endFill=1;fontSize=12;fontColor=#59418A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="embed-client" target="embed-api">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-api-embed" value="embedding vectors" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7758B5;strokeWidth=2;dashed=1;dashPattern=6 4;endArrow=block;endFill=1;fontSize=12;fontColor=#59418A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="embed-api" target="embed-client">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-embed-index" value="chunk records + serialized FAISS index" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#218C74;strokeWidth=2;endArrow=block;endFill=1;fontSize=12;fontColor=#176B57;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="embed-client" target="index">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-cli-retrieve" value="rag ask [question] | load saved index" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2878B5;strokeWidth=2;endArrow=block;endFill=1;fontSize=12;fontColor=#1B5E8A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="cli" target="retrieve">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-index-retrieve" value="load .npz into memory" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2878B5;strokeWidth=2;endArrow=block;endFill=1;fontSize=12;fontColor=#1B5E8A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="index" target="retrieve">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-retrieve-embed" value="question embedding&lt;br&gt;POST /api/embed" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7758B5;strokeWidth=2;endArrow=block;endFill=1;fontSize=12;fontColor=#59418A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="retrieve" target="embed-api">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-api-retrieve" value="question vector" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7758B5;strokeWidth=2;dashed=1;dashPattern=6 4;endArrow=block;endFill=1;fontSize=12;fontColor=#59418A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="embed-api" target="retrieve">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-retrieve-prompt" value="top-k chunks + metadata" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2878B5;strokeWidth=2;endArrow=block;endFill=1;fontSize=12;fontColor=#1B5E8A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="retrieve" target="answer">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-answer-chat" value="POST /api/chat&lt;br&gt;prompt + retrieved context" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7758B5;strokeWidth=2;endArrow=block;endFill=1;fontSize=12;fontColor=#59418A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="answer" target="chat-api">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-chat-answer" value="generated response" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7758B5;strokeWidth=2;dashed=1;dashPattern=6 4;endArrow=block;endFill=1;fontSize=12;fontColor=#59418A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="chat-api" target="answer">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-answer-cli" value="context + answer printed to terminal" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2878B5;strokeWidth=2;dashed=1;dashPattern=6 4;endArrow=block;endFill=1;fontSize=12;fontColor=#1B5E8A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="answer" target="cli">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="user" value="User&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;terminal input&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#718096;strokeWidth=2;fontSize=16;fontStyle=1;fontColor=#243B53;arcSize=14;" vertex="1" parent="1">
+          <mxGeometry x="75" y="185" width="185" height="88" as="geometry"/>
+        </mxCell>
+        <mxCell id="cli" value="Python CLI&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;rag ingest | rag ask&lt;br&gt;src/rag/cli.py&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF2F8;strokeColor=#2878B5;strokeWidth=2;fontSize=16;fontStyle=1;fontColor=#1B5E8A;arcSize=14;" vertex="1" parent="1">
+          <mxGeometry x="360" y="170" width="245" height="112" as="geometry"/>
+        </mxCell>
+        <mxCell id="docs" value="Source documents&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;docs/**/*.md, *.pdf, *.docx&lt;br&gt;recursive file discovery&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E9F7F1;strokeColor=#218C74;strokeWidth=2;fontSize=15;fontStyle=1;fontColor=#176B57;arcSize=14;" vertex="1" parent="1">
+          <mxGeometry x="75" y="410" width="225" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="docling" value="Document processing&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;Docling DocumentConverter&lt;br&gt;HybridChunker + contextualize()&lt;br&gt;source, headings, page numbers&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E9F7F1;strokeColor=#218C74;strokeWidth=2;fontSize=15;fontStyle=1;fontColor=#176B57;arcSize=14;" vertex="1" parent="1">
+          <mxGeometry x="365" y="380" width="250" height="160" as="geometry"/>
+        </mxCell>
+        <mxCell id="embed-client" value="Embedding + index build&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;pipeline.embed() / Requests&lt;br&gt;nomic-embed-text&lt;br&gt;normalize + FAISS IndexFlatIP&lt;br&gt;ingest: batch | ask: one query&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F0EBFA;strokeColor=#7758B5;strokeWidth=2;fontSize=15;fontStyle=1;fontColor=#59418A;arcSize=14;" vertex="1" parent="1">
+          <mxGeometry x="700" y="380" width="230" height="160" as="geometry"/>
+        </mxCell>
+        <mxCell id="index" value="Persisted local index&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;.rag/index.npz&lt;br&gt;chunks | metadata&lt;br&gt;serialized FAISS index&lt;br&gt;full rebuild on ingest&lt;/font&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#FFF5E5;strokeColor=#D69E2E;strokeWidth=2;fontSize=15;fontStyle=1;fontColor=#8A5A00;" vertex="1" parent="1">
+          <mxGeometry x="955" y="380" width="165" height="165" as="geometry"/>
+        </mxCell>
+        <mxCell id="retrieve" value="Question retrieval&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;load_index() + query embedding&lt;br&gt;normalized inner product search&lt;br&gt;FAISS top-k (default 3)&lt;br&gt;metadata retained&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF2F8;strokeColor=#2878B5;strokeWidth=2;fontSize=15;fontStyle=1;fontColor=#1B5E8A;arcSize=14;" vertex="1" parent="1">
+          <mxGeometry x="345" y="665" width="275" height="155" as="geometry"/>
+        </mxCell>
+        <mxCell id="answer" value="Prompt + answer generation&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;source/page/heading context&lt;br&gt;context-grounded prompt&lt;br&gt;answer() -> ask_llm()&lt;br&gt;prints context and response&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF2F8;strokeColor=#2878B5;strokeWidth=2;fontSize=15;fontStyle=1;fontColor=#1B5E8A;arcSize=14;" vertex="1" parent="1">
+          <mxGeometry x="715" y="665" width="275" height="155" as="geometry"/>
+        </mxCell>
+        <mxCell id="embed-api" value="Embedding API&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;POST /api/embed&lt;br&gt;nomic-embed-text&lt;br&gt;returns vectors&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#7758B5;strokeWidth=2;fontSize=15;fontStyle=1;fontColor=#59418A;arcSize=14;" vertex="1" parent="1">
+          <mxGeometry x="1240" y="265" width="330" height="125" as="geometry"/>
+        </mxCell>
+        <mxCell id="chat-api" value="Chat generation API&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;POST /api/chat&lt;br&gt;qwen3:4b-instruct&lt;br&gt;stream=false&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#7758B5;strokeWidth=2;fontSize=15;fontStyle=1;fontColor=#59418A;arcSize=14;" vertex="1" parent="1">
+          <mxGeometry x="1240" y="500" width="330" height="125" as="geometry"/>
+        </mxCell>
+        <mxCell id="notes" value="CURRENT SCOPE&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;Local prototype: no web server or remote database.&lt;br&gt;Ingestion is explicit; ask loads the full index into memory.&lt;br&gt;Embedding and chat models are configured in pipeline.py.&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF9E8;strokeColor=#D6B656;strokeWidth=1;fontSize=13;fontStyle=1;fontColor=#765B16;align=left;spacingLeft=12;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="70" y="855" width="1040" height="48" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend" value="Solid arrows = request / data flow     Dashed arrows = response     Green = ingestion     Blue = query / answer     Purple = Ollama model calls" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=12;fontColor=#52667A;" vertex="1" parent="1">
+          <mxGeometry x="1190" y="800" width="430" height="60" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
